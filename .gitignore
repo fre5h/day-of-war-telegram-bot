@@ -1,0 +1,28 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# GoLand
+.idea/*
+!.idea/runConfigurations
+!.idea/icon.svg
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+coverage.txt
+
+# Lambda builds
+bootstrap
+archive.zip
+
+# Preview and assets
+assets/*
+!assets/.gitignore
+day.png
+infographics.png
