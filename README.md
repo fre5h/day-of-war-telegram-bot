@@ -8,14 +8,13 @@ Days are counted in Kyiv time; the start date counts as day 1, in day numbers an
 The bot runs as an AWS Lambda behind a Function URL, and receives updates through a Telegram webhook.
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/fre5h/day-of-war-telegram-bot/ci.yml?branch=main&style=flat-square)](https://github.com/fre5h/day-of-war-telegram-bot/actions?query=workflow%3ACI+branch%3Amain+)
-[![License](https://img.shields.io/github/license/fre5h/day-of-war-telegram-bot?style=flat-square)](https://pkg.go.dev/github.com/fre5h/day-of-war-telegram-bot)
 
 ## Commands
 
 - `/start` – help text;
 - `/day` - the day number of the full-scale invasion (since 24.02.2022) and of the war (since 20.02.2014), plus their durations in years, months and days;
 - `/day_en` - the same information but in English;
-- `/infographics` - plus timelines that compare, on one scale, the durations of the Russo-Ukrainian war and other wars;
+- `/infographics` - timelines that compare, on one scale, the durations of the Russo-Ukrainian war and other wars;
 - `/infographics_en` - the same information but in English.
 
 ## Build
