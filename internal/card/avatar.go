@@ -31,15 +31,26 @@ const (
 // on top of the Ukrainian flag.
 func RenderAvatarPNG() ([]byte, error) {
 	c := newCanvas(avatarSize, avatarSize, 1)
-	c.rect(uaBlue, 0, 0, avatarSize, avatarSize/2)
-	c.rect(uaYellow, 0, avatarSize/2, avatarSize, avatarSize)
-	drawCalendar(c, 130, 125, 510, 525)
+	drawAvatar(c)
 	return c.png()
+}
+
+// RenderAvatarSVG draws the same avatar as RenderAvatarPNG, as an SVG image.
+func RenderAvatarSVG() []byte {
+	s := newSVGCanvas(avatarSize, avatarSize)
+	drawAvatar(s)
+	return s.bytes()
+}
+
+func drawAvatar(p painter) {
+	p.rect(uaBlue, 0, 0, avatarSize, avatarSize/2)
+	p.rect(uaYellow, 0, avatarSize/2, avatarSize, avatarSize)
+	drawCalendar(p, 130, 125, 510, 525)
 }
 
 // drawCalendar draws a wall calendar with its days painted in blood
 // into the box (x1, y1)–(x2, y2). All sizes scale with the box width.
-func drawCalendar(c *canvas, x1, y1, x2, y2 float64) {
+func drawCalendar(c painter, x1, y1, x2, y2 float64) {
 	// Fixed seed, so the image is the same on every run.
 	rnd := rand.New(rand.NewPCG(2014, 2022))
 	k := (x2 - x1) / 380 // the proportions below are for a 380 px wide calendar

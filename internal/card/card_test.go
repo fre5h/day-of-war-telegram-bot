@@ -2,6 +2,7 @@ package card
 
 import (
 	"bytes"
+	"encoding/xml"
 	"image/png"
 	"testing"
 	"time"
@@ -64,6 +65,20 @@ func TestRenderInfographicsPNG(t *testing.T) {
 		if b := img.Bounds(); b.Dx() != infoWidth*infoScale || b.Dy() != infoHeight*infoScale {
 			t.Errorf("%s: size = %v", now.Format(time.DateOnly), b.Size())
 		}
+	}
+}
+
+func TestRenderAvatarSVG(t *testing.T) {
+	var svg struct {
+		XMLName xml.Name `xml:"svg"`
+		Width   int      `xml:"width,attr"`
+		Height  int      `xml:"height,attr"`
+	}
+	if err := xml.Unmarshal(RenderAvatarSVG(), &svg); err != nil {
+		t.Fatal(err)
+	}
+	if svg.Width != avatarSize || svg.Height != avatarSize {
+		t.Errorf("size = %dx%d", svg.Width, svg.Height)
 	}
 }
 
