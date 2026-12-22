@@ -60,7 +60,7 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
 
       - name: Build
-        run: go build -v ./cmd/main.go
+        run: go build -v ./cmd/labmda/main.go
 
   deploy:
     needs: [test, lint, build]

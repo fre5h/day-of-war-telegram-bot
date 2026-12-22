@@ -80,7 +80,7 @@ func (c *Client) SendPhoto(ctx context.Context, p Photo) error {
 		// The net/http error contains the URL with the token, so do not expose it.
 		return fmt.Errorf("sendPhoto: %w", redact(err, c.Token))
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	var result struct {
 		OK          bool   `json:"ok"`

@@ -163,7 +163,7 @@ func (c *canvas) diamond(col color.Color, x, y, r float64) {
 
 func (c *canvas) png() ([]byte, error) {
 	for _, f := range c.faces {
-		f.Close()
+		_ = f.Close()
 	}
 	var buf bytes.Buffer
 	if err := png.Encode(&buf, c.img); err != nil {

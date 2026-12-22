@@ -103,7 +103,7 @@ func RenderPNG(c Card) ([]byte, error) {
 	defer func() {
 		for _, f := range faces {
 			if f != nil {
-				f.Close()
+				_ = f.Close()
 			}
 		}
 	}()
@@ -135,7 +135,7 @@ func RenderPNG(c Card) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer linkFace.Close()
+	defer func() { _ = linkFace.Close() }()
 	d := font.Drawer{Dst: img, Src: image.NewUniform(linkGrey), Face: linkFace}
 	d.Dot = fixed.P(int((width-margin)*Scale)-d.MeasureString(BotLink).Round(), 37*Scale)
 	d.DrawString(BotLink)
@@ -153,7 +153,7 @@ func measure(f *opentype.Font, size float64, text string) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	defer face.Close()
+	defer func() { _ = face.Close() }()
 	return float64(font.MeasureString(face, text)) / 64 / Scale, nil
 }
 

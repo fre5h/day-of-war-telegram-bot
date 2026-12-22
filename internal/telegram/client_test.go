@@ -37,7 +37,7 @@ func fakeAPI(t *testing.T, responses ...string) (*Client, *[]request) {
 		if strings.Contains(resp, `"ok":false`) {
 			w.WriteHeader(http.StatusBadRequest)
 		}
-		w.Write([]byte(resp))
+		_, _ = w.Write([]byte(resp))
 	}))
 	t.Cleanup(srv.Close)
 
